@@ -274,6 +274,7 @@ p{margin:0}
 .badge.cat-cafe{color:#8A5A3B}
 .badge.cat-food{color:#A4503A}
 .badge.cat-checkin{color:#2F7D5B}
+.badge.cat-stay{color:#7A5EA6}
 
 .status{
   position:absolute; right:14px; top:14px; z-index:2;
@@ -534,6 +535,7 @@ p{margin:0}
             <button class="chip" type="button" data-filter="cat" data-value="food" aria-pressed="false">🍜 Quán ăn ngon <span class="count" data-count="cat-food"></span></button>
             <button class="chip" type="button" data-filter="cat" data-value="cafe" aria-pressed="false">☕ Quán cà phê <span class="count" data-count="cat-cafe"></span></button>
             <button class="chip" type="button" data-filter="cat" data-value="checkin" aria-pressed="false">🏞️ Tham quan <span class="count" data-count="cat-checkin"></span></button>
+            <button class="chip" type="button" data-filter="cat" data-value="stay" aria-pressed="false">🏡 Nghỉ dưỡng <span class="count" data-count="cat-stay"></span></button>
           </div>
         </div>
 
@@ -655,8 +657,8 @@ const PLACES = (typeof DIA_DIEM_DU_LICH !== "undefined" && Array.isArray(DIA_DIE
 /* Nút lọc trong HTML dùng mã ngắn (baoloc/dalat, food/cafe);
    còn dữ liệu dùng chữ có dấu. Hai bảng này nối hai bên lại với nhau. */
 const CITY_CODE = { "Bảo Lộc": "baoloc", "Đà Lạt": "dalat" };
-const CAT_CODE  = { "Ăn uống": "food",   "Cà phê": "cafe",  "Tham quan": "checkin" };
-const CAT_EMOJI = { "Ăn uống": "🍜",     "Cà phê": "☕",    "Tham quan": "🏞️" };
+const CAT_CODE  = { "Ăn uống": "food",   "Cà phê": "cafe",  "Tham quan": "checkin", "Nghỉ dưỡng": "stay" };
+const CAT_EMOJI = { "Ăn uống": "🍜",     "Cà phê": "☕",    "Tham quan": "🏞️", "Nghỉ dưỡng": "🏡" };
 
 const cityCode = (p) => CITY_CODE[p.thanhPho] || "";
 const catCode  = (p) => CAT_CODE[p.danhMuc]   || "";
@@ -779,7 +781,7 @@ function render() {
 
   const parts = [];
   if (state.city !== "all") parts.push(state.city === "baoloc" ? "Bảo Lộc" : "Đà Lạt");
-  if (state.cat  !== "all") parts.push(state.cat === "food" ? "ăn uống" : state.cat === "cafe" ? "cà phê" : "tham quan");
+  if (state.cat  !== "all") parts.push(state.cat === "food" ? "ăn uống" : state.cat === "cafe" ? "cà phê" : state.cat === "checkin" ? "tham quan" : "nghỉ dưỡng");
   resultCount.innerHTML =
     "Đang hiển thị <b>" + list.length + "</b> / " + PLACES.length + " địa điểm" +
     (parts.length ? " · " + parts.join(" · ") : "") +
@@ -801,6 +803,7 @@ function paintCounts() {
   set("cat-food",    n(p => catCode(p) === "food"));
   set("cat-cafe",    n(p => catCode(p) === "cafe"));
   set("cat-checkin", n(p => catCode(p) === "checkin"));
+  set("cat-stay",    n(p => catCode(p) === "stay"));
 
   const total = document.getElementById("statTotal");
   if (total) total.textContent = PLACES.length;
@@ -844,7 +847,7 @@ resetBtn.addEventListener("click", () => {
 document.querySelectorAll("[data-quick]").forEach(link => {
   link.addEventListener("click", () => {
     const v = link.dataset.quick;
-    const group = (v === "food" || v === "cafe" || v === "checkin") ? "cat" : "city";
+    const group = (v === "food" || v === "cafe" || v === "checkin" || v === "stay") ? "cat" : "city";
     const target = document.querySelector('.chip[data-filter="' + group + '"][data-value="' + v + '"]');
     if (target) target.click();
     document.getElementById("mainNav").classList.remove("open");
