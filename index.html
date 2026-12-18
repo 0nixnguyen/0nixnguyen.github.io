@@ -273,6 +273,7 @@ p{margin:0}
 }
 .badge.cat-cafe{color:#8A5A3B}
 .badge.cat-food{color:#A4503A}
+.badge.cat-checkin{color:#2F7D5B}
 
 .status{
   position:absolute; right:14px; top:14px; z-index:2;
@@ -457,6 +458,7 @@ p{margin:0}
       <a href="#dia-diem">Địa điểm</a>
       <a href="#ca-phe" data-quick="cafe">Cà phê</a>
       <a href="#an-uong" data-quick="food">Ăn uống</a>
+      <a href="#tham-quan" data-quick="checkin">Tham quan</a>
       <a href="#meo-nho">Mẹo nhỏ</a>
       <a class="nav-cta" href="#dia-diem">Khám phá ngay</a>
     </nav>
@@ -483,7 +485,7 @@ p{margin:0}
       <div class="hero-stats">
         <div><b id="statTotal">14</b><span>Địa điểm tuyển chọn</span></div>
         <div><b>2</b><span>Thành phố cao nguyên</span></div>
-        <div><b>4.6★</b><span>Điểm trung bình</span></div>
+        <div><b id="statRating">4.6★</b><span>Điểm trung bình</span></div>
       </div>
     </div>
 
@@ -531,6 +533,7 @@ p{margin:0}
             <button class="chip" type="button" data-filter="cat" data-value="all" aria-pressed="true">Tất cả</button>
             <button class="chip" type="button" data-filter="cat" data-value="food" aria-pressed="false">🍜 Quán ăn ngon <span class="count" data-count="cat-food"></span></button>
             <button class="chip" type="button" data-filter="cat" data-value="cafe" aria-pressed="false">☕ Quán cà phê <span class="count" data-count="cat-cafe"></span></button>
+            <button class="chip" type="button" data-filter="cat" data-value="checkin" aria-pressed="false">🏞️ Tham quan <span class="count" data-count="cat-checkin"></span></button>
           </div>
         </div>
 
@@ -559,7 +562,7 @@ p{margin:0}
 </section>
 
 <!-- anchors for nav quick-filter -->
-<span id="ca-phe"></span><span id="an-uong"></span>
+<span id="ca-phe"></span><span id="an-uong"></span><span id="tham-quan"></span>
 
 <!-- ============ TIPS ============ -->
 <section class="section tips" id="meo-nho">
@@ -640,238 +643,42 @@ p{margin:0}
   </div>
 </footer>
 
+<!-- ============ DỮ LIỆU (nạp từ file riêng, trước phần xử lý hiển thị) ============ -->
+<script src="data.js"></script>
+
+<!-- ============ XỬ LÝ HIỂN THỊ ============ -->
 <script>
-/* =========================================================
-   DỮ LIỆU ĐỊA ĐIỂM
-   - city : 'baoloc' | 'dalat'
-   - cat  : 'food'   | 'cafe'
-   - social: dán link fanpage thật vào đây nếu bạn có.
-             Để trống ("") thì nút sẽ tự mở trang tìm kiếm Facebook theo tên quán.
-   ========================================================= */
-const PLACES = [
-  /* ---------------- BẢO LỘC · ĂN UỐNG ---------------- */
-  {
-    name: "Nem Nướng B'Lao",
-    city: "baoloc", cat: "food",
-    rating: 4.6,
-    review: "Nem nướng thơm than, rau sống tươi roi rói, nước chấm đậm vị hơi cay — ăn ở xứ lạnh càng hợp. Quán đông nhưng phục vụ nhanh.",
-    reviewer: "Minh Thư · ghé tháng 10",
-    hours: "15:00 – 21:30",
-    address: "48 Lê Thị Pha, P. Lộc Tiến, TP. Bảo Lộc",
-    price: "40–80k",
-    tags: ["Nem nướng", "Ăn chiều", "Quán bình dân"],
-    img: "photo-1504674900247-0877df9cc836",
-    social: ""
-  },
-  {
-    name: "Bánh Canh Cô Hai",
-    city: "baoloc", cat: "food",
-    rating: 4.7,
-    review: "Nước dùng ngọt xương, sợi bánh canh bột lọc dai vừa. Buổi sáng trời lạnh húp một tô là ấm tới trưa.",
-    reviewer: "Anh Khoa · khách quen 3 năm",
-    hours: "06:00 – 11:00",
-    address: "215 Trần Phú, P. B'Lao, TP. Bảo Lộc",
-    price: "35–55k",
-    tags: ["Ăn sáng", "Bánh canh cua", "Mở sớm"],
-    img: "photo-1569718212165-3a8278d5f624",
-    social: ""
-  },
-  {
-    name: "Lẩu Gà Lá É Sáu Thuận",
-    city: "baoloc", cat: "food",
-    rating: 4.5,
-    review: "Gà thả vườn chắc thịt, lá é hái vườn nên thơm gắt rất đã. Nhóm 4 người gọi một nồi là vừa, nhớ gọi thêm mì.",
-    reviewer: "Hoàng &amp; nhóm bạn · tối thứ Bảy",
-    hours: "10:00 – 21:00",
-    address: "76 Nguyễn Văn Cừ, P. Lộc Phát, TP. Bảo Lộc",
-    price: "150–300k",
-    tags: ["Lẩu", "Đi nhóm", "Đặc sản cao nguyên"],
-    img: "photo-1534080564583-6be75777b70a",
-    social: ""
-  },
-  {
-    name: "Cơm Gà Xối Mỡ Phố Núi",
-    city: "baoloc", cat: "food",
-    rating: 4.4,
-    review: "Da gà giòn rụm, cơm chiên vừa miệng, giá dễ chịu. Trưa đi làm ghé nhanh, 10 phút là có đồ ăn.",
-    reviewer: "Ngọc Hân · ăn trưa thường xuyên",
-    hours: "09:30 – 20:00",
-    address: "32 Lý Thường Kiệt, P. 1, TP. Bảo Lộc",
-    price: "45–70k",
-    tags: ["Cơm gà", "Ăn trưa", "Nhanh gọn"],
-    img: "photo-1562967914-608f82629710",
-    social: ""
-  },
+/* Đọc toàn bộ địa điểm từ biến DIA_DIEM_DU_LICH trong data.js */
+const PLACES = (typeof DIA_DIEM_DU_LICH !== "undefined" && Array.isArray(DIA_DIEM_DU_LICH)) ? DIA_DIEM_DU_LICH : [];
 
-  /* ---------------- BẢO LỘC · CÀ PHÊ ---------------- */
-  {
-    name: "Tâm Châu Coffee &amp; Tea",
-    city: "baoloc", cat: "cafe",
-    rating: 4.6,
-    review: "Không gian rộng, trần cao, mùi trà và cà phê quyện nhau. Ngồi tầng hai nhìn xuống Trần Phú rất yên, mua quà về cũng tiện.",
-    reviewer: "Thuỳ Dương · ghé mỗi lần qua Bảo Lộc",
-    hours: "06:30 – 21:30",
-    address: "294 Trần Phú, P. Lộc Tiến, TP. Bảo Lộc",
-    price: "35–75k",
-    tags: ["Trà B'Lao", "Mua quà", "Không gian rộng"],
-    img: "photo-1564890369478-c89ca6d9cde9",
-    social: ""
-  },
-  {
-    name: "Cà Phê Đồi Chè B'Lao",
-    city: "baoloc", cat: "cafe",
-    rating: 4.7,
-    review: "Sáng sớm mây phủ kín đồi chè, cầm ly cà phê đứng ngắm thôi cũng hết nửa tiếng. Đi sớm trước 7h để còn thấy sương.",
-    reviewer: "Quốc Việt · săn mây tháng 11",
-    hours: "05:30 – 18:00",
-    address: "Thôn 14, xã Đại Lào, TP. Bảo Lộc",
-    price: "40–80k",
-    tags: ["View đồi chè", "Săn mây", "Check-in"],
-    img: "photo-1470071459604-3b5ec3a7fe05",
-    social: ""
-  },
-  {
-    name: "Hoa Sơn Điền Trang",
-    city: "baoloc", cat: "cafe",
-    rating: 4.5,
-    review: "Vườn rộng, nhiều góc ngồi giữa thông và hoa. Cà phê ổn, cái đáng tiền là sự yên tĩnh và không khí mát lạnh.",
-    reviewer: "Gia đình chị Lan · cuối tuần",
-    hours: "07:00 – 21:00",
-    address: "Đèo Bảo Lộc, xã Đại Lào, TP. Bảo Lộc",
-    price: "45–95k",
-    tags: ["Sân vườn", "Đi cùng gia đình", "Yên tĩnh"],
-    img: "photo-1554118811-1e0d58224f24",
-    social: ""
-  },
+/* ================== ÁNH XẠ NHÃN <-> MÃ LỌC ================== */
+/* Nút lọc trong HTML dùng mã ngắn (baoloc/dalat, food/cafe);
+   còn dữ liệu dùng chữ có dấu. Hai bảng này nối hai bên lại với nhau. */
+const CITY_CODE = { "Bảo Lộc": "baoloc", "Đà Lạt": "dalat" };
+const CAT_CODE  = { "Ăn uống": "food",   "Cà phê": "cafe",  "Tham quan": "checkin" };
+const CAT_EMOJI = { "Ăn uống": "🍜",     "Cà phê": "☕",    "Tham quan": "🏞️" };
 
-  /* ---------------- ĐÀ LẠT · ĂN UỐNG ---------------- */
-  {
-    name: "Bánh Ướt Lòng Gà Trang",
-    city: "dalat", cat: "food",
-    rating: 4.7,
-    review: "Bánh ướt mềm, lòng gà sạch và thơm, nước mắm pha rất khéo. Món sáng đặc trưng Đà Lạt nhất định phải thử một lần.",
-    reviewer: "Bảo Trân · sáng nào cũng đông",
-    hours: "07:00 – 21:00",
-    address: "15F Tăng Bạt Hổ, P. 1, TP. Đà Lạt",
-    price: "35–60k",
-    tags: ["Đặc sản Đà Lạt", "Ăn sáng", "Gần chợ"],
-    img: "photo-1582878826629-29b7ad1cdc43",
-    social: ""
-  },
-  {
-    name: "Nem Nướng Bà Hùng",
-    city: "dalat", cat: "food",
-    rating: 4.5,
-    review: "Cuốn sẵn từng phần, bánh tráng giòn, nước chấm sánh béo. Ngồi hơi chật giờ cao điểm nhưng vị thì đúng chuẩn xưa.",
-    reviewer: "Duy Anh · lần thứ tư quay lại",
-    hours: "08:00 – 21:00",
-    address: "328 Phan Đình Phùng, P. 2, TP. Đà Lạt",
-    price: "50–90k",
-    tags: ["Nem nướng", "Nổi tiếng lâu năm", "Ăn chiều"],
-    img: "photo-1585032226651-759b368d7246",
-    social: ""
-  },
-  {
-    name: "Lẩu Gà Lá É Tao Ngộ",
-    city: "dalat", cat: "food",
-    rating: 4.6,
-    review: "Nồi lẩu nghi ngút giữa trời 16°C, lá é dậy mùi, gà dai ngọt. Nên đặt bàn trước vào tối cuối tuần kẻo phải chờ.",
-    reviewer: "Nhóm Phương Linh · tối thứ Sáu",
-    hours: "10:00 – 22:00",
-    address: "5A/1 Hoàng Văn Thụ, P. 4, TP. Đà Lạt",
-    price: "180–350k",
-    tags: ["Lẩu", "Đi nhóm", "Nên đặt bàn"],
-    img: "photo-1414235077428-338989a2e8c0",
-    social: ""
-  },
-  {
-    name: "Bánh Căn Nhà Chung",
-    city: "dalat", cat: "food",
-    rating: 4.5,
-    review: "Bánh căn nóng hổi đổ tại chỗ, chấm với mắm nêm và xíu mại béo. Vỉa hè đơn sơ mà ngồi mãi không muốn đứng dậy.",
-    reviewer: "Hà My · ăn xế chiều",
-    hours: "14:00 – 20:30",
-    address: "1 Nhà Chung, P. 3, TP. Đà Lạt",
-    price: "30–55k",
-    tags: ["Bánh căn", "Ăn vặt", "Vỉa hè"],
-    img: "photo-1553163147-622ab57be1c7",
-    social: ""
-  },
-
-  /* ---------------- ĐÀ LẠT · CÀ PHÊ ---------------- */
-  {
-    name: "La Viet Coffee",
-    city: "dalat", cat: "cafe",
-    rating: 4.7,
-    review: "Xưởng rang ngay trong quán, được nhìn hạt cà phê từ lúc phơi tới lúc ra ly. Espresso sạch vị, nhân viên tư vấn rất có nghề.",
-    reviewer: "Trung Kiên · dân mê specialty",
-    hours: "07:00 – 22:00",
-    address: "200 Nguyễn Công Trứ, P. 8, TP. Đà Lạt",
-    price: "45–95k",
-    tags: ["Specialty", "Xưởng rang", "Mua hạt"],
-    img: "photo-1442512595331-e89e73853f31",
-    social: ""
-  },
-  {
-    name: "Mê Linh Coffee Garden",
-    city: "dalat", cat: "cafe",
-    rating: 4.6,
-    review: "View thung lũng Tà Nung đẹp nghẹt thở, sáng sớm mây trôi ngay dưới chân. Đường đi hơi xa nhưng rất xứng công.",
-    reviewer: "Khánh Vy · đi từ 6h sáng",
-    hours: "06:30 – 18:00",
-    address: "Thôn 4, xã Tà Nung, TP. Đà Lạt",
-    price: "50–110k",
-    tags: ["View thung lũng", "Cà phê chồn", "Săn mây"],
-    img: "photo-1506905925346-21bda4d32df4",
-    social: ""
-  },
-  {
-    name: "An Cafe",
-    city: "dalat", cat: "cafe",
-    rating: 4.6,
-    review: "Ban công nhìn ra thung lũng rau, nhạc nhẹ, nhiều cây xanh. Hợp để ngồi viết lách hay đọc sách cả buổi chiều.",
-    reviewer: "Phương Thảo · làm việc remote",
-    hours: "07:00 – 22:00",
-    address: "63/10 Nguyễn Chí Thanh, P. 1, TP. Đà Lạt",
-    price: "40–85k",
-    tags: ["Ban công view", "Làm việc", "Nhiều cây xanh"],
-    img: "photo-1600093463592-8e36ae95ef56",
-    social: ""
-  }
-];
+const cityCode = (p) => CITY_CODE[p.thanhPho] || "";
+const catCode  = (p) => CAT_CODE[p.danhMuc]   || "";
 
 /* ================== HELPERS ================== */
-const CITY_LABEL = { baoloc: "Bảo Lộc", dalat: "Đà Lạt" };
-const CAT_LABEL  = { food: "Ăn uống", cafe: "Cà phê" };
-const CAT_EMOJI  = { food: "🍜", cafe: "☕" };
-
-const imgUrl = (id, w) =>
-  "https://images.unsplash.com/" + id + "?auto=format&fit=crop&w=" + (w || 800) + "&q=70";
-
-const mapsUrl = (p) =>
-  "https://www.google.com/maps/search/?api=1&query=" +
-  encodeURIComponent(p.name + ", " + p.address + ", Lâm Đồng");
-
-const socialUrl = (p) =>
-  p.social && p.social.trim()
-    ? p.social.trim()
-    : "https://www.facebook.com/search/top?q=" +
-      encodeURIComponent(p.name + " " + CITY_LABEL[p.city]);
+const esc = (v) => String(v == null ? "" : v)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /* Trạng thái mở/đóng cửa dựa trên giờ Việt Nam (GMT+7) */
 function openState(hours) {
-  const m = hours.match(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/);
+  const m = String(hours || "").match(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/);
   if (!m) return null;
   const open  = (+m[1]) * 60 + (+m[2]);
   const close = (+m[3]) * 60 + (+m[4]);
   const vn = new Date(Date.now() + (new Date().getTimezoneOffset() + 420) * 60000);
   const now = vn.getHours() * 60 + vn.getMinutes();
-  const isOpen = close > open ? (now >= open && now < close) : (now >= open || now < close);
-  return isOpen;
+  return close > open ? (now >= open && now < close) : (now >= open || now < close);
 }
 
 const strip = (s) =>
-  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0111/g, "d").replace(/\u0110/g, "D").toLowerCase();
+  String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 
 /* ================== RENDER ================== */
 const grid        = document.getElementById("placeGrid");
@@ -882,68 +689,74 @@ const searchInput = document.getElementById("searchInput");
 const state = { city: "all", cat: "all", q: "" };
 
 function cardHTML(p) {
-  const st = openState(p.hours);
+  const st = openState(p.gioHoatDong);
   const statusHTML = st === null ? "" :
     '<span class="status ' + (st ? "open" : "closed") + '"><i aria-hidden="true"></i>' +
     (st ? "Đang mở cửa" : "Đã đóng cửa") + "</span>";
 
+  /* XỬ LÝ FANPAGE: chỉ hiện nút khi có link; để trống ("") thì ẩn hẳn cho gọn gàng. */
+  const fp = (p.fanpage || "").trim();
+  const fanpageHTML = fp
+    ? '<a class="btn-icon" href="' + esc(fp) + '" target="_blank" rel="noopener noreferrer"' +
+        ' title="Fanpage của ' + esc(p.ten) + '" aria-label="Mở fanpage của ' + esc(p.ten) + '">' +
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.42-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.13A22.6 22.6 0 0 0 14.31 4c-2.46 0-4.14 1.5-4.14 4.26v2.38H7.35v3.2h2.82V22h3.33Z"/></svg>' +
+      '</a>'
+    : "";
+
+  const rating = Number(p.diemDanhGia || 0).toFixed(1);
+
   return (
 '<article class="card reveal">' +
   '<div class="card-media">' +
-    '<img src="' + imgUrl(p.img) + '" alt="Không gian tại ' + p.name + ' — ' + CITY_LABEL[p.city] + '" loading="lazy" decoding="async" onerror="this.closest(\'.card-media\').classList.add(\'img-failed\')" />' +
-    '<span class="fallback" aria-hidden="true">' + CAT_EMOJI[p.cat] + '</span>' +
+    '<img src="' + esc(p.hinhAnh) + '" alt="Không gian tại ' + esc(p.ten) + ' — ' + esc(p.thanhPho) + '" loading="lazy" decoding="async" onerror="this.closest(\'.card-media\').classList.add(\'img-failed\')" />' +
+    '<span class="fallback" aria-hidden="true">' + (CAT_EMOJI[p.danhMuc] || "📍") + '</span>' +
     '<div class="badge-row">' +
-      '<span class="badge cat-' + p.cat + '">' + CAT_EMOJI[p.cat] + ' ' + CITY_LABEL[p.city] + ' • ' + CAT_LABEL[p.cat] + '</span>' +
+      '<span class="badge cat-' + catCode(p) + '">' + (CAT_EMOJI[p.danhMuc] || "") + ' ' + esc(p.thanhPho) + ' • ' + esc(p.danhMuc) + '</span>' +
     '</div>' +
     statusHTML +
   '</div>' +
 
   '<div class="card-body">' +
     '<div class="card-title-row">' +
-      '<h3 class="card-title">' + p.name + '</h3>' +
-      '<span class="rating" aria-label="Điểm đánh giá ' + p.rating + ' trên 5"><span class="star" aria-hidden="true">★</span>' + p.rating.toFixed(1) + '</span>' +
+      '<h3 class="card-title">' + esc(p.ten) + '</h3>' +
+      '<span class="rating" aria-label="Điểm đánh giá ' + rating + ' trên 5"><span class="star" aria-hidden="true">★</span>' + rating + '</span>' +
     '</div>' +
 
-    '<blockquote class="quote">' + p.review +
-      '<footer>— ' + p.reviewer + '</footer>' +
-    '</blockquote>' +
+    '<blockquote class="quote">' + esc(p.reviewNoiBat) + '</blockquote>' +
 
     '<div class="meta">' +
       '<p class="meta-item">' +
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>' +
-        '<span>Giờ mở cửa: <b>' + p.hours + '</b></span>' +
-        '<span class="price">' + p.price + '</span>' +
+        '<span>Giờ mở cửa: <b>' + esc(p.gioHoatDong) + '</b></span>' +
       '</p>' +
       '<p class="meta-item">' +
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5c0 5.5-8 11.5-8 11.5s-8-6-8-11.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg>' +
-        '<span>' + p.address + '</span>' +
+        '<span>' + esc(p.diaChi) + '</span>' +
       '</p>' +
+      (String(p.giaThamKhao || "").trim() ?
+        '<p class="meta-item">' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 12V4.8A2 2 0 0 1 4.8 2.8H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>' +
+          '<span>Giá tham khảo: <b>' + esc(p.giaThamKhao) + '</b></span>' +
+        '</p>' : "") +
     '</div>' +
-
-    '<div class="tags">' + p.tags.map(t => '<span class="tag">' + t + '</span>').join("") + '</div>' +
   '</div>' +
 
   '<div class="card-actions">' +
-    '<a class="btn-map" href="' + mapsUrl(p) + '" target="_blank" rel="noopener noreferrer">' +
+    '<a class="btn-map" href="' + esc(p.googleMaps) + '" target="_blank" rel="noopener noreferrer">' +
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 6-3 6 3 6-3v13l-6 3-6-3-6 3V7Z"/><path d="M9 4v13M15 7v13"/></svg>' +
       'Xem bản đồ' +
     '</a>' +
-    '<a class="btn-icon" href="' + socialUrl(p) + '" target="_blank" rel="noopener noreferrer" title="Fanpage Facebook của ' + p.name + '" aria-label="Mở fanpage Facebook của ' + p.name + '">' +
-      '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.42-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.13A22.6 22.6 0 0 0 14.31 4c-2.46 0-4.14 1.5-4.14 4.26v2.38H7.35v3.2h2.82V22h3.33Z"/></svg>' +
-    '</a>' +
-    '<a class="btn-icon" href="https://www.instagram.com/explore/tags/' + strip(p.name).replace(/[^a-z0-9]/g, "") + '/" target="_blank" rel="noopener noreferrer" title="Hình ảnh trên Instagram" aria-label="Xem hình ảnh của ' + p.name + ' trên Instagram">' +
-      '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>' +
-    '</a>' +
+    fanpageHTML +
   '</div>' +
 '</article>'
   );
 }
 
 function matches(p) {
-  if (state.city !== "all" && p.city !== state.city) return false;
-  if (state.cat !== "all" && p.cat !== state.cat) return false;
+  if (state.city !== "all" && cityCode(p) !== state.city) return false;
+  if (state.cat  !== "all" && catCode(p)  !== state.cat)  return false;
   if (state.q) {
-    const hay = strip([p.name, p.address, p.review, p.tags.join(" "), CITY_LABEL[p.city], CAT_LABEL[p.cat]].join(" "));
+    const hay = strip([p.ten, p.diaChi, p.reviewNoiBat, p.thanhPho, p.danhMuc].join(" "));
     if (!hay.includes(strip(state.q))) return false;
   }
   return true;
@@ -965,17 +778,17 @@ function render() {
   }
 
   const parts = [];
-  if (state.city !== "all") parts.push(CITY_LABEL[state.city]);
-  if (state.cat  !== "all") parts.push(CAT_LABEL[state.cat].toLowerCase());
+  if (state.city !== "all") parts.push(state.city === "baoloc" ? "Bảo Lộc" : "Đà Lạt");
+  if (state.cat  !== "all") parts.push(state.cat === "food" ? "ăn uống" : state.cat === "cafe" ? "cà phê" : "tham quan");
   resultCount.innerHTML =
     "Đang hiển thị <b>" + list.length + "</b> / " + PLACES.length + " địa điểm" +
     (parts.length ? " · " + parts.join(" · ") : "") +
-    (state.q ? ' · từ khoá “' + state.q + '”' : "");
+    (state.q ? ' · từ khoá “' + esc(state.q) + '”' : "");
 
   resetBtn.hidden = state.city === "all" && state.cat === "all" && !state.q;
 }
 
-/* đếm số lượng trên chip */
+/* đếm số lượng trên chip + cập nhật thống kê ở hero */
 function paintCounts() {
   const n = (fn) => PLACES.filter(fn).length;
   const set = (key, val) => {
@@ -983,11 +796,21 @@ function paintCounts() {
     if (el) el.textContent = val;
   };
   set("city-all", PLACES.length);
-  set("city-baoloc", n(p => p.city === "baoloc"));
-  set("city-dalat",  n(p => p.city === "dalat"));
-  set("cat-food",    n(p => p.cat === "food"));
-  set("cat-cafe",    n(p => p.cat === "cafe"));
-  document.getElementById("statTotal").textContent = PLACES.length;
+  set("city-baoloc", n(p => cityCode(p) === "baoloc"));
+  set("city-dalat",  n(p => cityCode(p) === "dalat"));
+  set("cat-food",    n(p => catCode(p) === "food"));
+  set("cat-cafe",    n(p => catCode(p) === "cafe"));
+  set("cat-checkin", n(p => catCode(p) === "checkin"));
+
+  const total = document.getElementById("statTotal");
+  if (total) total.textContent = PLACES.length;
+
+  const ratings = PLACES.map(p => Number(p.diemDanhGia)).filter(x => !isNaN(x));
+  const avgEl = document.getElementById("statRating");
+  if (avgEl && ratings.length) {
+    const avg = ratings.reduce((a, b) => a + b, 0) / ratings.length;
+    avgEl.textContent = avg.toFixed(1) + "★";
+  }
 }
 
 /* ================== EVENTS ================== */
@@ -1021,7 +844,7 @@ resetBtn.addEventListener("click", () => {
 document.querySelectorAll("[data-quick]").forEach(link => {
   link.addEventListener("click", () => {
     const v = link.dataset.quick;
-    const group = (v === "food" || v === "cafe") ? "cat" : "city";
+    const group = (v === "food" || v === "cafe" || v === "checkin") ? "cat" : "city";
     const target = document.querySelector('.chip[data-filter="' + group + '"][data-value="' + v + '"]');
     if (target) target.click();
     document.getElementById("mainNav").classList.remove("open");
@@ -1074,6 +897,11 @@ function observeReveals() {
 
 /* khởi tạo */
 document.getElementById("year").textContent = new Date().getFullYear();
+if (!PLACES.length) {
+  grid.innerHTML = '<div class="empty"><div class="emo" aria-hidden="true">⚠️</div>' +
+    '<h3>Chưa nạp được dữ liệu</h3>' +
+    '<p>Kiểm tra xem file <b>data.js</b> có nằm cùng thư mục với index.html không nhé.</p></div>';
+}
 paintCounts();
 render();
 observeReveals();
