@@ -17,13 +17,20 @@
      id          : Số thứ tự duy nhất (1, 2, 3...). Mỗi địa điểm một số khác nhau.
      ten         : Tên địa điểm.                       VD: "La Viet Coffee"
      thanhPho    : Bắt buộc là "Bảo Lộc" HOẶC "Đà Lạt" (viết y hệt, có dấu).
-     danhMuc     : Bắt buộc là một trong: "Cà phê", "Ăn uống", "Tham quan", "Nghỉ dưỡng" (viết y hệt, có dấu).
+     danhMuc     : Bắt buộc là MỘT trong 3 giá trị chính (viết y hệt, có dấu):
+                     • "Cà phê"    — quán cà phê, trà, bánh ngọt.
+                     • "Ăn uống"   — quán ăn, nhà hàng, món đặc sản.
+                     • "Khách sạn" — nơi lưu trú: khách sạn, resort, villa, homestay, glamping.
+                   (Ngoài ra trang vẫn hiểu giá trị "Tham quan" dành cho điểm check-in,
+                    đang dùng cho các địa điểm tham quan sẵn có trong file này.)
      diaChi      : Địa chỉ cụ thể để hiển thị.
      googleMaps  : Dán link Google Maps của địa điểm vào đây.
                    (Mẹo: mở Google Maps -> tìm -> bấm "Chia sẻ" -> "Sao chép liên kết".)
      gioHoatDong : Giờ mở - đóng cửa. Nên viết đúng dạng "07:00 – 22:00" để trang tự
                    hiện nhãn "Đang mở cửa / Đã đóng cửa". Nơi mở suốt có thể ghi
                    "Mở cửa 24/24" hoặc "Tự do (24/24)" — khi đó sẽ không hiện nhãn này.
+                   Với danhMuc "Khách sạn" hãy ghi giờ nhận / trả phòng, ví dụ
+                   "Check-in 14:00 – Check-out 12:00" hoặc "Lễ tân 24/7".
      diemDanhGia : Số sao, dạng số (KHÔNG có nháy). VD: 4.8
      reviewNoiBat: Một câu cảm nhận ngắn, chân thực của khách.
      fanpage     : Link Facebook / Instagram của địa điểm.
@@ -36,7 +43,7 @@
      //   id: 99,
      //   ten: "Tên địa điểm của bạn",
      //   thanhPho: "Đà Lạt",
-     //   danhMuc: "Tham quan",
+     //   danhMuc: "Khách sạn",   // "Cà phê" | "Ăn uống" | "Khách sạn"
      //   diaChi: "Số nhà, đường, phường, thành phố",
      //   googleMaps: "https://maps.google.com/?q=...",
      //   gioHoatDong: "07:00 – 22:00",
@@ -566,15 +573,29 @@ const DIA_DIEM_DU_LICH = [
     giaThamKhao: "Vé tham quan 50.000đ; tàu đi Trại Mát 70.000 – 220.000đ/chiều"
   },
 
-  /* ------------------------- BẢO LỘC · NGHỈ DƯỠNG ------------------------- */
+  /* ------------------------- BẢO LỘC · KHÁCH SẠN / LƯU TRÚ ------------------------- */
+  {
+    id: 52,
+    ten: "Maian Farm",
+    thanhPho: "Bảo Lộc",
+    danhMuc: "Khách sạn",
+    diaChi: "Hồ Mai Thành, P. 3, TP. Bảo Lộc, Lâm Đồng",
+    googleMaps: "https://www.google.com/maps/search/?api=1&query=Maian%20Farm%2C%20H%E1%BB%93%20Mai%20Th%C3%A0nh%2C%20P.%203%2C%20TP.%20B%E1%BA%A3o%20L%E1%BB%99c%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
+    diemDanhGia: 4.6,
+    reviewNoiBat: "Nằm ngay cạnh hồ Mai Thành yên bình, không gian nông trại xanh mát, nhiều góc chụp ảnh thơ mộng.",
+    fanpage: "",
+    hinhAnh: "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=800&q=70",
+    giaThamKhao: "800.000 – 1.800.000đ/đêm"
+  },
   {
     id: 37,
     ten: "Je T'aime Villa",
     thanhPho: "Bảo Lộc",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "Xóm 2, Thôn 14, P. 2, TP. Bảo Lộc, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=Je%20T%27aime%20Villa%2C%20X%C3%B3m%202%2C%20Th%C3%B4n%2014%2C%20P.%202%2C%20TP.%20B%E1%BA%A3o%20L%E1%BB%99c%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.7,
     reviewNoiBat: "Biệt thự phong cách châu Âu giữa vườn cây xanh mát, yên tĩnh và riêng tư.",
     fanpage: "",
@@ -585,10 +606,10 @@ const DIA_DIEM_DU_LICH = [
     id: 38,
     ten: "Bảo Uyên Retreat",
     thanhPho: "Bảo Lộc",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "Hẻm 36 Nguyễn An Ninh, P. 2, TP. Bảo Lộc, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=B%E1%BA%A3o%20Uy%C3%AAn%20Retreat%2C%20H%E1%BA%BBm%2036%20Nguy%E1%BB%85n%20An%20Ninh%2C%20P.%202%2C%20TP.%20B%E1%BA%A3o%20L%E1%BB%99c%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.5,
     reviewNoiBat: "Khu nghỉ dưỡng nhỏ xinh, gần trung tâm nhưng vẫn tách biệt, nhiều cây xanh.",
     fanpage: "",
@@ -599,10 +620,10 @@ const DIA_DIEM_DU_LICH = [
     id: 39,
     ten: "OLALA Retreat",
     thanhPho: "Bảo Lộc",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "Đường số 17, Thôn 11, H. Bảo Lâm (giáp Bảo Lộc), Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=OLALA%20Retreat%2C%20%C4%90%C6%B0%E1%BB%9Dng%20s%E1%BB%91%2017%2C%20Th%C3%B4n%2011%2C%20H.%20B%E1%BA%A3o%20L%C3%A2m%20%28gi%C3%A1p%20B%E1%BA%A3o%20L%E1%BB%99c%29%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.6,
     reviewNoiBat: "Bungalow và lều nghỉ dưỡng view đồi núi thoáng đãng, săn mây buổi sáng rất đẹp.",
     fanpage: "",
@@ -613,10 +634,10 @@ const DIA_DIEM_DU_LICH = [
     id: 40,
     ten: "Samdomland Glamping",
     thanhPho: "Bảo Lộc",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "Đ. Mây Lộc Thành, H. Bảo Lâm, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=Samdomland%20Glamping%2C%20%C4%90.%20M%C3%A2y%20L%E1%BB%99c%20Th%C3%A0nh%2C%20H.%20B%E1%BA%A3o%20L%C3%A2m%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.6,
     reviewNoiBat: "Cắm trại cao cấp trên đồi cao, nổi tiếng với tầm nhìn săn mây và tiệc BBQ buổi tối.",
     fanpage: "",
@@ -627,10 +648,10 @@ const DIA_DIEM_DU_LICH = [
     id: 41,
     ten: "Suri Villa & Glamping",
     thanhPho: "Bảo Lộc",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "Thôn 14, Lý Thái Tổ, P. 2, TP. Bảo Lộc, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=Suri%20Villa%20%26%20Glamping%2C%20Th%C3%B4n%2014%2C%20L%C3%BD%20Th%C3%A1i%20T%E1%BB%95%2C%20P.%202%2C%20TP.%20B%E1%BA%A3o%20L%E1%BB%99c%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.5,
     reviewNoiBat: "Kết hợp villa tiện nghi và khu glamping ngoài trời, hợp cả gia đình lẫn nhóm bạn.",
     fanpage: "",
@@ -641,10 +662,10 @@ const DIA_DIEM_DU_LICH = [
     id: 42,
     ten: "GoCamping Bảo Lộc",
     thanhPho: "Bảo Lộc",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "Tổ 8, Thôn 2, P. 3, TP. Bảo Lộc, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=GoCamping%20B%E1%BA%A3o%20L%E1%BB%99c%2C%20T%E1%BB%95%208%2C%20Th%C3%B4n%202%2C%20P.%203%2C%20TP.%20B%E1%BA%A3o%20L%E1%BB%99c%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.4,
     reviewNoiBat: "Không gian gần gũi thiên nhiên, chi phí mềm, thích hợp nghỉ ngơi cuối tuần.",
     fanpage: "",
@@ -655,10 +676,10 @@ const DIA_DIEM_DU_LICH = [
     id: 43,
     ten: "Nhiên Glamping",
     thanhPho: "Bảo Lộc",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "P. B'Lao, TP. Bảo Lộc, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=Nhi%C3%AAn%20Glamping%2C%20P.%20B%27Lao%2C%20TP.%20B%E1%BA%A3o%20L%E1%BB%99c%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.5,
     reviewNoiBat: "Lều trại sạch sẽ, không khí mát mẻ đặc trưng của Bảo Lộc, yên bình.",
     fanpage: "",
@@ -666,15 +687,15 @@ const DIA_DIEM_DU_LICH = [
     giaThamKhao: "800.000 – 1.800.000đ/đêm"
   },
 
-  /* ------------------------- ĐÀ LẠT · NGHỈ DƯỠNG ------------------------- */
+  /* ------------------------- ĐÀ LẠT · KHÁCH SẠN / LƯU TRÚ ------------------------- */
   {
     id: 44,
     ten: "Dalat Palace Heritage Hotel",
     thanhPho: "Đà Lạt",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "2 Trần Phú, P. 3, TP. Đà Lạt, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=Dalat%20Palace%20Heritage%20Hotel%2C%202%20Tr%E1%BA%A7n%20Ph%C3%BA%2C%20P.%203%2C%20TP.%20%C4%90%C3%A0%20L%E1%BA%A1t%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.7,
     reviewNoiBat: "Biểu tượng sang trọng bậc nhất Đà Lạt, kiến trúc Pháp thập niên 1920, nhìn thẳng ra hồ Xuân Hương.",
     fanpage: "",
@@ -685,10 +706,10 @@ const DIA_DIEM_DU_LICH = [
     id: 45,
     ten: "Ana Mandara Villas Dalat Resort & Spa",
     thanhPho: "Đà Lạt",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "2 Lê Lai, P. 5, TP. Đà Lạt, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=Ana%20Mandara%20Villas%20Dalat%20Resort%20%26%20Spa%2C%202%20L%C3%AA%20Lai%2C%20P.%205%2C%20TP.%20%C4%90%C3%A0%20L%E1%BA%A1t%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.7,
     reviewNoiBat: "Quần thể 17 biệt thự Pháp cổ nguyên bản dưới rừng thông, có hồ bơi nước ấm và spa cao cấp.",
     fanpage: "",
@@ -699,10 +720,10 @@ const DIA_DIEM_DU_LICH = [
     id: 46,
     ten: "Dalat Edensee Lake Resort & Spa",
     thanhPho: "Đà Lạt",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "Khu chức năng VII.2, Hồ Tuyền Lâm, P. 4, TP. Đà Lạt, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=Dalat%20Edensee%20Lake%20Resort%20%26%20Spa%2C%20Khu%20ch%E1%BB%A9c%20n%C4%83ng%20VII.2%2C%20H%E1%BB%93%20Tuy%E1%BB%81n%20L%C3%A2m%2C%20P.%204%2C%20TP.%20%C4%90%C3%A0%20L%E1%BA%A1t%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.6,
     reviewNoiBat: "Như một ngôi làng châu Âu bên hồ Tuyền Lâm, biệt lập hoàn toàn, có spa và bến du thuyền.",
     fanpage: "",
@@ -713,10 +734,10 @@ const DIA_DIEM_DU_LICH = [
     id: 47,
     ten: "Terracotta Hotel & Resort Dalat",
     thanhPho: "Đà Lạt",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "Phân khu 7.9, KDL Hồ Tuyền Lâm, TP. Đà Lạt, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=Terracotta%20Hotel%20%26%20Resort%20Dalat%2C%20Ph%C3%A2n%20khu%207.9%2C%20KDL%20H%E1%BB%93%20Tuy%E1%BB%81n%20L%C3%A2m%2C%20TP.%20%C4%90%C3%A0%20L%E1%BA%A1t%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.5,
     reviewNoiBat: "Nằm trên bán đảo xanh mướt bên hồ Tuyền Lâm, nhiều villa gia đình rộng rãi, tiện ích đầy đủ.",
     fanpage: "",
@@ -727,10 +748,10 @@ const DIA_DIEM_DU_LICH = [
     id: 48,
     ten: "SAM Tuyền Lâm Resort",
     thanhPho: "Đà Lạt",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "KDL Hồ Tuyền Lâm, TP. Đà Lạt, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=SAM%20Tuy%E1%BB%81n%20L%C3%A2m%20Resort%2C%20KDL%20H%E1%BB%93%20Tuy%E1%BB%81n%20L%C3%A2m%2C%20TP.%20%C4%90%C3%A0%20L%E1%BA%A1t%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.5,
     reviewNoiBat: "Kiến trúc lâu đài Pháp giữa thung lũng cỏ xanh và rừng thông, yên tĩnh, hợp nghỉ dưỡng.",
     fanpage: "",
@@ -741,10 +762,10 @@ const DIA_DIEM_DU_LICH = [
     id: 49,
     ten: "D House Dalat",
     thanhPho: "Đà Lạt",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "131 Hoàng Hoa Thám, P. 10, TP. Đà Lạt, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=D%20House%20Dalat%2C%20131%20Ho%C3%A0ng%20Hoa%20Th%C3%A1m%2C%20P.%2010%2C%20TP.%20%C4%90%C3%A0%20L%E1%BA%A1t%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.5,
     reviewNoiBat: "Trên cung đường nhiều biệt thự đẹp và quán cà phê nổi tiếng, thuận tiện di chuyển.",
     fanpage: "",
@@ -755,10 +776,10 @@ const DIA_DIEM_DU_LICH = [
     id: 50,
     ten: "Tía Dú Villa Homestay",
     thanhPho: "Đà Lạt",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "60 Đống Đa, P. 3, TP. Đà Lạt, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=T%C3%ADa%20D%C3%BA%20Villa%20Homestay%2C%2060%20%C4%90%E1%BB%91ng%20%C4%90a%2C%20P.%203%2C%20TP.%20%C4%90%C3%A0%20L%E1%BA%A1t%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.4,
     reviewNoiBat: "Trên đồi cao đầu đèo Prenn, tầm nhìn hướng rừng thông và thung lũng thoáng đãng.",
     fanpage: "",
@@ -769,10 +790,10 @@ const DIA_DIEM_DU_LICH = [
     id: 51,
     ten: "DaLat TruLy Home",
     thanhPho: "Đà Lạt",
-    danhMuc: "Nghỉ dưỡng",
+    danhMuc: "Khách sạn",
     diaChi: "Số 5 Đống Đa, P. 3, TP. Đà Lạt, Lâm Đồng",
     googleMaps: "https://www.google.com/maps/search/?api=1&query=DaLat%20TruLy%20Home%2C%20S%E1%BB%91%205%20%C4%90%E1%BB%91ng%20%C4%90a%2C%20P.%203%2C%20TP.%20%C4%90%C3%A0%20L%E1%BA%A1t%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng",
-    gioHoatDong: "Nhận phòng 14:00 · Trả phòng 12:00",
+    gioHoatDong: "Check-in 14:00 – Check-out 12:00",
     diemDanhGia: 4.4,
     reviewNoiBat: "Phòng ấm cúng, ban công ngắm toàn cảnh đồi thông và thành phố lên đèn về đêm.",
     fanpage: "",
